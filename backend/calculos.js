@@ -12,17 +12,14 @@ export function calcularTabla(equipos, partidos) {
     const local = acumulado[partido.localId];
     const visitante = acumulado[partido.visitanteId];
 
-    // Partidos jugados
     local.pj += 1;
     visitante.pj += 1;
 
-    // Goles a favor y en contra
     local.gf += partido.golesLocal;
     local.gc += partido.golesVisitante;
     visitante.gf += partido.golesVisitante;
     visitante.gc += partido.golesLocal;
 
-    // Ganados, empatados y perdidos
     if (partido.golesLocal > partido.golesVisitante) {
       local.pg += 1;
       visitante.pp += 1;

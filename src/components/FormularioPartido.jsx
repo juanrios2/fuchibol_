@@ -12,8 +12,8 @@ function FormularioPartido({ equipos, onAgregar }) {
   const [error, setError] = useState("");
   const [exito, setExito] = useState("");
 
-  // Evento onSubmit: valida y, si todo está bien, avisa al componente padre
-  const manejarEnvio = (e) => {
+  // Evento onSubmit: valida en el navegador y luego envía el partido a la API
+  const manejarEnvio = async (e) => {
     e.preventDefault(); // evita que la página se recargue
     setExito("");
 
@@ -30,12 +30,18 @@ function FormularioPartido({ equipos, onAgregar }) {
       return;
     }
 
-    onAgregar({
-      localId: Number(localId),
-      visitanteId: Number(visitanteId),
-      golesLocal: Number(golesLocal),
-      golesVisitante: Number(golesVisitante),
-    });
+    try {
+      // Si el servidor rechaza el partido, lanza un error que se muestra abajo
+      await onAgregar({
+        localId: Number(localId),
+        visitanteId: Number(visitanteId),
+        golesLocal: Number(golesLocal),
+        golesVisitante: Number(golesVisitante),
+      });
+    } catch (errorServidor) {
+      setError(errorServidor.message);
+      return;
+    }
 
     // Limpia los marcadores y deja los equipos para registrar otro rápido
     setGolesLocal("");
